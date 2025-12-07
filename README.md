@@ -14,7 +14,7 @@
 *linux/macOS:*
 ```
 git clone https://github.com/Raul1883/web_api_second_task.git
-cd webapi2
+cd web_api_second_task
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
@@ -23,12 +23,15 @@ uvicorn app.main:app
 *windows:*
 ```
 git clone https://github.com/Raul1883/web_api_second_task.git
-cd webapi2
+cd web_api_second_task
 python -m venv venv
 venv\Scripts\activate.bat
 pip install -r requirements.txt
 uvicorn app.main:app
 ```
+
+Так же необходимо запустить брокер сообщений NATS любым удобным способом, например:
+`docker run -d --name nats-server -p 4222:4222 -p 8222:8222 nats:latest`
 
 ## Детали реализации
 ### main.py
