@@ -13,7 +13,7 @@
 Мануальная установка 
 *linux/macOS:*
 ```
-git clone <url репозитория>
+git clone https://github.com/Raul1883/web_api_second_task.git
 cd webapi2
 python3 -m venv venv
 source venv/bin/activate
@@ -22,7 +22,7 @@ uvicorn app.main:app
 ```
 *windows:*
 ```
-git clone <url репозитория>
+git clone https://github.com/Raul1883/web_api_second_task.git
 cd webapi2
 python -m venv venv
 venv\Scripts\activate.bat
