@@ -10,7 +10,15 @@
 6. WebSocket канал отправляет уведомления о добавление новой задачи в базу данных в ходе периодического обновления. 
 Все операции работают асинхронно.
 ## Запуск 
-Мануальная установка 
+**Через Docker:**  
+```commandline
+git clone https://github.com/Raul1883/web_api_second_task.git
+cd web_api_second_task
+docker compose up --build -d
+```
+Приложение будет доступно на http://localhost:8000/, документация: http://localhost:8000/docs
+
+**Мануальная установка**  
 *linux/macOS:*
 ```
 git clone https://github.com/Raul1883/web_api_second_task.git
@@ -31,8 +39,9 @@ uvicorn app.main:app
 ```
 
 Так же необходимо запустить брокер сообщений NATS любым удобным способом, например:
-`docker run -d --name nats-server -p 4222:4222 -p 8222:8222 nats:latest`
+`docker run -d --name nats-server -p 4222:4222 -p 8222:8222 nats:latest`  
 
+Приложение будет доступно на http://localhost:8000/, документация: http://localhost:8000/docs
 ## Детали реализации
 ### main.py
 Точка входа в приложение. Все api эндпоинты находятся здесь. Управление жизненным циклом приложения при помощи lifespan (рекомендуется на замену устаревшим @on_startup).

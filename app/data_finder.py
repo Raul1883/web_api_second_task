@@ -9,7 +9,7 @@ from app.models.db import AsyncSessionLocal
 from app.models.task import Task
 
 TODO_API_SIZE = 200
-interval_seconds = 12
+interval_seconds = 3600
 
 
 async def periodic_task_runner(broker: Broker):

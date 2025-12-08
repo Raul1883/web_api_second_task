@@ -1,0 +1,17 @@
+venv/
+__pycache__/
+
+.idea/
+.vscode/
+.git/
+
+*.log
+*.tmp
+logs/
+
+screenshot_of_work
+README.md
+
+Dockerfile
+.dockerignore
+docker-compose.yml

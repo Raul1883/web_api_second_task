@@ -1,9 +1,14 @@
+import os
+
 from nats import NATS
 
 
 class Broker:
+
     def __init__(self, subject):
-        self.url = "nats://127.0.0.1:4222"
+        host = os.getenv("NATS_HOST", "127.0.0.1")
+        port = os.getenv("NATS_PORT", 4222)
+        self.url = f'nats://{host}:{port}'
         self.nats_client = NATS()
         self.subject = subject
 

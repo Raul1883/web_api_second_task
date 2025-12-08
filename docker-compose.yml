@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  nats_server:
+    image: nats:latest
+    container_name: nats-server
+    ports:
+      - "4222:4222"
+    command: -js
+
+  web_api:
+    build: .
+    container_name: todo-app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - nats_server
+    environment:
+      NATS_HOST: nats_server
+      NATS_PORT: 4222
